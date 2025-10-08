@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="status-bar">
+    <div class="status-item" id="status-unified">
+        <span class="badge">统一问答</span>
+        <span class="status-text">检测中...</span>
+    </div>
+    <div class="status-item" id="status-kg">
+        <span class="badge">知识图谱</span>
+        <span class="status-text">检测中...</span>
+    </div>
+    <div class="status-item" id="status-rag">
+        <span class="badge">RAG</span>
+        <span class="status-text">检测中...</span>
+    </div>
+    <div class="status-actions">
+        <button id="refresh-health-button">刷新状态</button>
+        <button id="settings-button">系统设置</button>
+    </div>
+</div>
+
+<div class="chat-container">
+    <div class="chat-header">
+        <h2>矿物知识多源问答</h2>
+        <div class="mode-selector">
+            <label for="mode">查询模式:</label>
+            <select id="mode">
+                <option value="auto">自动</option>
+                <option value="kg_only">仅知识图谱</option>
+                <option value="rag_only">仅RAG</option>
+                <option value="hybrid">混合</option>
+            </select>
+            <label for="top-k">TopK:</label>
+            <input id="top-k" type="number" min="1" max="20" value="5" style="width:64px;">
+        </div>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+        <div class="message system">
+            <div class="message-content">
+                您好，我是矿物知识多源问答助手，请输入您的问题。
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-input">
+        <input type="text" id="question-input" placeholder="请输入您的问题...">
+        <button id="ask-button">提问</button>
+    </div>
+</div>
+
+<div class="settings-panel" id="settings-panel">
+    <h3>系统设置 / 初始化</h3>
+    <div class="form-group">
+        <label for="openai-api-key">OpenAI/DeepSeek API Key:</label>
+        <input type="password" id="openai-api-key" placeholder="输入 API Key">
+    </div>
+    <div class="form-group">
+        <label for="neo4j-uri">Neo4j URI:</label>
+        <input type="text" id="neo4j-uri" value="bolt://localhost:7687">
+    </div>
+    <div class="form-group">
+        <label for="neo4j-user">Neo4j 用户名:</label>
+        <input type="text" id="neo4j-user" value="neo4j">
+    </div>
+    <div class="form-group">
+        <label for="neo4j-password">Neo4j 密码:</label>
+        <input type="password" id="neo4j-password" value="password">
+    </div>
+    <div class="form-group">
+        <label for="es-host">Elasticsearch 主机:</label>
+        <input type="text" id="es-host" value="localhost">
+    </div>
+    <div class="form-group">
+        <label for="es-port">Elasticsearch 端口:</label>
+        <input type="number" id="es-port" value="9200">
+    </div>
+    <div class="form-actions">
+        <button id="init-system-button">初始化系统</button>
+        <button id="close-settings-button">关闭</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const $ = id => document.getElementById(id);
+    
+      const chatMessages = $('chat-messages');
+      const questionInput = $('question-input');
+      const askButton = $('ask-button');
+      const modeSelect = $('mode');
+      const topKInput = $('top-k');
+    
+      const settingsPanel = $('settings-panel');
+      const settingsButton = $('settings-button');
+      const closeSettingsButton = $('close-settings-button');
+      const initSystemButton = $('init-system-button');
+
+      function addMessage(type, content, isHtml = false) {
+        if (!chatMessages) return;
+        const msg = document.createElement('div');
+        msg.className = `message ${type}`;
+        const box = document.createElement('div');
+        box.className = 'message-content';
+        if (isHtml) box.innerHTML = content;
+        else box.textContent = content;
+        msg.appendChild(box);
+        chatMessages.appendChild(msg);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return msg;
+      }
+    
+      async function askQuestion() {
+        const q = (questionInput?.value || '').trim();
+        if (!q) return;
+        addMessage('user', q);
+        if (questionInput) questionInput.value = '';
+        const loading = addMessage('assistant', '正在思考中...');
+    
+        try {
+          const topk = parseInt(topKInput?.value || '5', 10);
+          const resp = await fetch('/api/ask', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+              query: q,
+              mode: (modeSelect?.value || 'auto'),
+              top_k: isNaN(topk) ? 5 : topk
+            })
+          });
+          const data = await resp.json();
+          loading?.remove();
+    
+          if (data.code === 200) {
+            const payload = data.data || {};
+            const answers = payload.answers || {};
+            // 调整前端展示策略：按置信度与有效性优先显示 RAG，再回退 KG，最后再用 final_answer。
+            const kg = (payload.answers && payload.answers.kg) || {};
+            const rag = (payload.answers && payload.answers.rag) || {};
+            const kgConf = Number(kg.confidence || 0);
+            const ragConf = Number(rag.confidence || 0);
+            const kgInvalid = (!kg?.knowledge_nodes || kg.knowledge_nodes.length === 0) &&
+                              (!kg.answer || /未查询到|未找到|抱歉/.test(kg.answer));
+
+            let display = '';
+            if (!kgInvalid && kgConf >= ragConf && kg.answer) {
+              display = kg.answer;
+            } else if (rag?.answer) {
+              display = rag.answer;
+            } else {
+              display = payload.final_answer || '（暂无自然语言结果）';
+            }
+            addMessage('assistant', display);
+    
+            // 简要路由与证据
+            const route = payload.route || {};
+            const ev = payload.evidence || [];
+            const info = [
+              `路由: ${route.mode || 'auto'}（置信度 ${route.confidence ?? 0}）`,
+              ...ev.map(x => x.type === 'kg'
+                ? `KG: 置信度 ${x.confidence ?? 0}`
+                : `RAG: 置信度 ${x.confidence ?? 0}，检索 ${x.retrieval_count ?? 0} 条`)
+            ].join('<br>');
+            addMessage('system', info, true);
+          } else {
+            addMessage('system', `错误: ${data.message}`);
+          }
+        } catch (e) {
+          loading?.remove();
+          addMessage('system', `请求失败: ${e.message}`);
+        }
+      }
+    
+      // 事件绑定（均判空，防止报错导致脚本中断）
+      askButton?.addEventListener('click', askQuestion);
+      questionInput?.addEventListener('keypress', e => { if (e.key === 'Enter') askQuestion(); });
+      settingsButton?.addEventListener('click', () => { if (settingsPanel) settingsPanel.style.display = 'block'; });
+      closeSettingsButton?.addEventListener('click', () => { if (settingsPanel) settingsPanel.style.display = 'none'; });
+    
+      initSystemButton?.addEventListener('click', async function () {
+        const payload = {
+          openai_api_key: $('openai-api-key')?.value || '',
+          neo4j_uri: $('neo4j-uri')?.value || 'bolt://localhost:7687',
+          neo4j_user: $('neo4j-user')?.value || 'neo4j',
+          neo4j_password: $('neo4j-password')?.value || 'password',
+          es_host: $('es-host')?.value || 'localhost',
+          es_port: parseInt(($('es-port')?.value || '9200'), 10)
+        };
+        this.textContent = '初始化中...';
+        this.disabled = true;
+        try {
+          const r = await fetch('/api/init-system', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(payload)
+          });
+          const body = await r.json();
+          if (body.code === 200) {
+            alert('系统初始化成功');
+            if (settingsPanel) settingsPanel.style.display = 'none';
+          } else {
+            alert('系统初始化失败：' + body.message);
+          }
+        } catch (e) {
+          alert('初始化请求失败：' + e.message);
+        } finally {
+          this.textContent = '初始化系统';
+          this.disabled = false;
+        }
+      });
+
+      // === 状态栏刷新逻辑 ===
+      const statusUnified = document.getElementById('status-unified');
+      const statusKG = document.getElementById('status-kg');
+      const statusRAG = document.getElementById('status-rag');
+      const refreshHealthButton = document.getElementById('refresh-health-button');
+
+      function setBadge(el, text, state) {
+        if (!el) return;
+        const t = el.querySelector('.status-text');
+        if (t) t.textContent = text;
+        el.classList.remove('ok','warn','err');
+        if (state) el.classList.add(state); // ok | warn | err
+      }
+
+      async function refreshHealth() {
+        try {
+          const resp = await fetch('/api/health-aggregate', { method: 'GET' });
+          const body = await resp.json();
+          const uni = body?.data?.unified?.data || {};
+          const kg  = body?.data?.kg?.data || {};
+          const rag = body?.data?.rag?.data || {};
+
+          setBadge(statusUnified, 'OK', 'ok');
+          setBadge(statusKG, kg.kg_system_ready ? 'Ready' : 'Not Ready', kg.kg_system_ready ? 'ok' : 'warn');
+          setBadge(statusRAG, rag.rag_system_ready ? 'Ready' : 'Not Ready', rag.rag_system_ready ? 'ok' : 'warn');
+
+          if ((!kg.kg_system_ready || !rag.rag_system_ready) && settingsPanel) {
+            settingsPanel.style.display = 'block';
+          }
+        } catch (e) {
+          setBadge(statusUnified, 'Error', 'err');
+          setBadge(statusKG, 'Error', 'err');
+          setBadge(statusRAG, 'Error', 'err');
+        }
+      }
+
+      refreshHealthButton?.addEventListener('click', refreshHealth);
+      // 首次进入自动刷新一次
+      refreshHealth();
+    });
+    </script>
+{% endblock %}

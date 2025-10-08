@@ -1,0 +1,13 @@
+模型文件目录：/home/liuchengjian/QA_system
+
+1. 启动ES检索引擎
+   a. 进入/home/liuchengjian/ES/elasticsearch-7.13.2
+   b. bin/elasticsearch
+   
+2. 启动openai_api.py
+   a. 位置/home/liuchengjian/QA_system/QA_main/openai_api.py
+   b. python3 openai_api.py
+
+3. 启动web_main.py
+   a. 位置/home/liuchengjian/QA_system/QA_main/web_new.py
+   b. streamlit run web_new.py  --server.port 7860

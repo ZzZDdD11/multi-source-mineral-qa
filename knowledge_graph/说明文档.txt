@@ -1,0 +1,9 @@
+文件夹说明：
+dataset：                 矿物问答数据集
+good_example :      一些比较有代表性的问答示例
+log: 				 执行记录
+result: 			 执行结果
+
+文件说明：
+kg_information：知识图谱相关信息获取
+muti_agent: 多智能体框架以及测试代码

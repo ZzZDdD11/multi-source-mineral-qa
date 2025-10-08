@@ -1,0 +1,793 @@
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询水钒钙石的矿物分类信息
+    step2. 查询该分类下与水钒钙石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '水钒钙石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE EXISTS((m1)-[:共伴生]->(m2)) OR EXISTS((m2)-[:共伴生]->(m1))
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的都是与水钒钙石共伴生的矿物实体，结果完整且符合问题要求。
+处理第 1 个矿物-矿物类别-共伴生矿物问题: 请列出水钒钙石的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '钒钾铀矿'}, {'mineral': '水钒锶钙矿'}, {'mineral': '水钒镁钠石'}, {'mineral': '水钒镁矿'}, {'mineral': '变水钒锶钙矿'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询水钒钙石的矿物分类信息\n    step2. 查询该分类下与水钒钙石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询斜方锑铁矿的矿物分类信息
+    step2. 查询该分类下与斜方锑铁矿共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '斜方锑铁矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整。
+处理第 2 个矿物-矿物类别-共伴生矿物问题: 斜方锑铁矿所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '红锑镍矿'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询斜方锑铁矿的矿物分类信息\n    step2. 查询该分类下与斜方锑铁矿共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询变水钒钙石的矿物分类信息
+    step2. 查询该分类下与变水钒钙石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '变水钒钙石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]-(m2)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的都是矿物实体，并且结果完整。
+处理第 3 个矿物-矿物类别-共伴生矿物问题: 请列出变水钒钙石的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '钒钾铀矿'}, {'mineral': '水钒锶钙矿'}, {'mineral': '变水钒锶钙矿'}, {'mineral': '水钒钙石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询变水钒钙石的矿物分类信息\n    step2. 查询该分类下与变水钒钙石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询硅钾钙石的矿物分类信息
+step2. 查询该分类下与硅钾钙石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '硅钾钙石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]-(m2)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整，列出了与硅钾钙石共伴生的矿物。
+处理第 4 个矿物-矿物类别-共伴生矿物问题: 硅钾钙石所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '霓石'}, {'mineral': '硅铈钙钾石'}, {'mineral': '硅钛钙钾石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询硅钾钙石的矿物分类信息\nstep2. 查询该分类下与硅钾钙石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询辉铋铅矿的矿物分类信息
+    step2. 查询该分类下与辉铋铅矿共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '辉铋铅矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]-(m2)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的都是矿物实体，并且结果完整，涵盖了辉铋铅矿的共伴生矿物。
+处理第 5 个矿物-矿物类别-共伴生矿物问题: 辉铋铅矿所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '针硫铋铅矿'}, {'mineral': '柱辉铋铅矿'}, {'mineral': '方铅矿'}, {'mineral': '黄铁矿'}, {'mineral': '辉碲铋矿'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询辉铋铅矿的矿物分类信息\n    step2. 查询该分类下与辉铋铅矿共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询羟铝铅矾的矿物分类信息
+step2. 查询该分类下与羟铝铅矾共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '羟铝铅矾'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整。
+处理第 6 个矿物-矿物类别-共伴生矿物问题: 羟铝铅矾所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '黄铅矾'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询羟铝铅矾的矿物分类信息\nstep2. 查询该分类下与羟铝铅矾共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询硅铈石的矿物分类信息
+    step2. 查询该分类下与硅铈石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '硅铈石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型都是矿物实体，且结果完整，符合问题要求。
+处理第 7 个矿物-矿物类别-共伴生矿物问题: 硅铈石所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '羟硅铈矿'}, {'mineral': '铈褐帘石'}, {'mineral': '透辉石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询硅铈石的矿物分类信息\n    step2. 查询该分类下与硅铈石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询奥莱曼石的矿物分类信息
+    step2. 查询该分类下与奥莱曼石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '奥莱曼石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整。
+处理第 8 个矿物-矿物类别-共伴生矿物问题: 奥莱曼石所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '红硅钙锰矿'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询奥莱曼石的矿物分类信息\n    step2. 查询该分类下与奥莱曼石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询钒云母的矿物分类信息
+    step2. 查询该分类下与钒云母共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '钒云母'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型都是矿物实体，且结果完整。
+处理第 9 个矿物-矿物类别-共伴生矿物问题: 钒云母所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '铀石'}, {'mineral': '钙钒榴石'}, {'mineral': '硼硅矾钡石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询钒云母的矿物分类信息\n    step2. 查询该分类下与钒云母共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询钒钙铜矿的矿物分类信息
+    step2. 查询该分类下与钒钙铜矿共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '钒钙铜矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1))
+RETURN DISTINCT m2.name as mineral
+执行错误：[Statement.SyntaxError] Invalid input ')': expected whitespace, a relationship pattern, '.', node labels, '[', "=~", IN, STARTS, ENDS, CONTAINS, IS, '^', '*', '/', '%', '+', '-', '=', '~', "<>", "!=", '<', '>', "<=", ">=", AND, XOR, OR, FROM GRAPH, CONSTRUCT, LOAD CSV, START, MATCH, UNWIND, MERGE, CREATE UNIQUE, CREATE, SET, DELETE, REMOVE, FOREACH, WITH, CALL, RETURN, UNION, ';' or end of input (line 2, column 45 (offset: 121))
+"WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1))"
+                                             ^
+
+第 2 轮迭代：
+推理路径：推理路径：
+step1. 查询钒钙铜矿的矿物分类信息
+step2. 查询该分类下与钒钙铜矿共伴生的矿物
+
+（注：根据短期记忆中的执行错误，需要修正查询语法中的括号匹配问题，但推理路径本身不受影响）
+Cypher查询语句：
+MATCH (m1:Mineral {name: '钒钙铜矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整，符合问题要求查询钒钙铜矿的共伴生矿物。
+处理第 10 个矿物-矿物类别-共伴生矿物问题: 钒钙铜矿所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '钒钾铀矿'}, {'mineral': '钒钙铀矿'}, {'mineral': '水钒铜矿'}], 'iterations': 2, 'final_reasoning_path': '推理路径：\nstep1. 查询钒钙铜矿的矿物分类信息\nstep2. 查询该分类下与钒钙铜矿共伴生的矿物\n\n（注：根据短期记忆中的执行错误，需要修正查询语法中的括号匹配问题，但推理路径本身不受影响）'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询硅铁钙钡石的矿物分类信息
+step2. 查询该分类下与硅铁钙钡石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '硅铁钙钡石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的都是矿物实体，且结果完整。
+处理第 11 个矿物-矿物类别-共伴生矿物问题: 请列出硅铁钙钡石的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '钙铁榴石'}, {'mineral': '硅钛钡石'}, {'mineral': '硅铁钡矿'}, {'mineral': '钙铁辉石'}, {'mineral': '羟硅钡石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询硅铁钙钡石的矿物分类信息\nstep2. 查询该分类下与硅铁钙钡石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询钙叶绿矾的矿物分类信息
+step2. 查询该分类下与钙叶绿矾共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '钙叶绿矾'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估3：错误，问题要求查询与钙叶绿矾共伴生且为同种类矿物，但查询结果为空
+反思结果：反思3：
+    1）错误原因：实体名称错误，用户问题中提到的"钙叶绿矾"实际应为"β-四水泻盐"，导致查询结果为空。
+    2）改进建议：
+        - 首先验证矿物名称的正确性，特别是对于专业术语
+        - 当查询结果为空时，考虑是否存在同义词或变体名称
+        - 对于含水硫酸盐矿物类，可以建立名称变体映射表
+        - 建议采用矿物化学式(CaSO4·2H2O)作为辅助查询条件
+        - 对于这类专业查询，可提示用户确认矿物名称的准确性
+
+补充说明：
+在矿物学领域，同一矿物常有多种命名方式（如化学命名法、形态命名法等），系统应具备处理以下情况的能力：
+1. 矿物学名与俗称的对应关系
+2. 不同命名体系下的名称转换
+3. 矿物变体名称（如α/β型变体）
+4. 水合物不同结晶水的命名差异
+
+第 2 轮迭代：
+推理路径：推理路径：
+step1. 验证"钙叶绿矾"的正确矿物名称（根据长期记忆提示应为β-四水泻盐）
+step2. 查询β-四水泻盐的矿物分类信息
+step3. 查询该分类下与β-四水泻盐共伴生的矿物
+step4. 筛选出与β-四水泻盐属于同种类（含水硫酸盐类）的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '钙叶绿矾'})
+WITH m1
+MATCH (correct:Mineral {name: 'β-四水泻盐'})
+WITH correct
+MATCH (correct)-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (EXISTS((correct)-[:共伴生]->(m2)) OR EXISTS((m2)-[:共伴生]->(correct))
+AND m2.name <> 'β-四水泻盐'
+AND category.name = '含水硫酸盐类'
+RETURN DISTINCT m2.name as mineral
+执行错误：[Statement.SyntaxError] Invalid input 'R': expected whitespace, comment, '.', node labels, '[', "=~", IN, STARTS, ENDS, CONTAINS, IS, '^', '*', '/', '%', '+', '-', '=', '~', "<>", "!=", '<', '>', "<=", ">=", AND, XOR, OR or ')' (line 9, column 1 (offset: 280))
+"RETURN DISTINCT m2.name as mineral"
+ ^
+
+第 3 轮迭代：
+推理路径：推理路径：
+step1. 验证"钙叶绿矾"的正确矿物名称（根据长期记忆提示应为β-四水泻盐）
+step2. 查询β-四水泻盐的矿物分类信息
+step3. 查询与该矿物共伴生的其他矿物
+step4. 筛选出与β-四水泻盐属于同种类（含水硫酸盐类）的共伴生矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '钙叶绿矾'})
+OPTIONAL MATCH (correct:Mineral {name: 'β-四水泻盐'})
+WITH COALESCE(correct, m1) AS target
+MATCH (target)-[:分类]->(category:矿物类别 {name: '含水硫酸盐类'})
+MATCH (target)-[:共伴生]-(companion:Mineral)-[:分类]->(category)
+RETURN DISTINCT companion.name as mineral
+评估结果：评估3：错误，问题要求查询与钙叶绿矾共伴生且为同种类矿物，但查询结果为空
+反思结果：反思3：
+1）错误原因：
+- 实体名称错误（主要）：用户问题中使用的"钙叶绿矾"并非标准矿物名称，导致初始查询失败
+- 推理逻辑偏差（次要）：虽然最终识别出正确矿物名称β-四水泻盐，但未充分考虑硫酸盐矿物类别的共伴生关系
+
+2）改进建议：
+- 建立常见矿物别名映射表，将"钙叶绿矾"自动关联到标准名称β-四水泻盐
+- 扩展查询条件：除矿物分类外，应同时考虑：
+  a) 相同化学类别（硫酸盐）
+  b) 相似形成环境（蒸发沉积环境）
+  c) 典型共生组合（如泻盐族矿物）
+- 添加模糊查询机制，当标准名称查询无结果时自动触发近义词搜索
+
+3）补充说明：
+建议后续增加矿物分类体系的层级校验（大类-类-亚类），本例中应确保查询结果同属"含水硫酸盐"亚类，而不仅是广义的硫酸盐大类。
+处理第 12 个矿物-矿物类别-共伴生矿物问题: 哪些矿物与钙叶绿矾共伴生，且为同种类矿物？
+{'success': False, 'result': None, 'iterations': 3, 'final_reasoning_path': None}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询三水钙锆石的矿物分类信息
+step2. 查询该分类下与三水钙锆石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '三水钙锆石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的都是矿物实体，并且结果完整。
+处理第 13 个矿物-矿物类别-共伴生矿物问题: 请列出三水钙锆石的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '霓石'}, {'mineral': '钠长石'}, {'mineral': '星叶石'}, {'mineral': '异性石'}, {'mineral': '微斜长石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询三水钙锆石的矿物分类信息\nstep2. 查询该分类下与三水钙锆石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询罗水氯铁石的矿物分类信息
+    step2. 查询该分类下与罗水氯铁石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '罗水氯铁石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型都是矿物实体，且结果完整，符合问题要求。
+处理第 14 个矿物-矿物类别-共伴生矿物问题: 罗水氯铁石所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '光卤石'}, {'mineral': '石盐'}, {'mineral': '钾铁盐'}, {'mineral': '溢晶石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询罗水氯铁石的矿物分类信息\n    step2. 查询该分类下与罗水氯铁石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询针碲金银矿的矿物分类信息
+step2. 查询该分类下与针碲金银矿共伴生的矿物
+step3. 筛选出与针碲金银矿属于同种类的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '针碲金银矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (EXISTS((m1)-[:共伴生]->(m2)) OR EXISTS((m2)-[:共伴生]->(m1)))
+AND (m1)-[:晶类]->()<-[:晶类]-(m2)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整，符合问题要求查询与针碲金银矿共伴生且为同种类矿物的条件。
+处理第 15 个矿物-矿物类别-共伴生矿物问题: 哪些矿物与针碲金银矿共伴生，且为同种类矿物？
+{'success': True, 'result': [{'mineral': '板碲金银矿'}, {'mineral': '碲银矿'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询针碲金银矿的矿物分类信息\nstep2. 查询该分类下与针碲金银矿共伴生的矿物\nstep3. 筛选出与针碲金银矿属于同种类的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询水氯镁石的矿物分类信息
+    step2. 查询与该矿物共伴生的其他矿物
+    step3. 筛选出与水氯镁石属于同种类的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '水氯镁石'})-[:分类]->(category:矿物类别)
+MATCH (m1)-[:共伴生]-(m2:Mineral)-[:分类]->(category)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型都是矿物，且结果完整，符合问题要求查询与水氯镁石共伴生且为同种类矿物的条件。
+处理第 16 个矿物-矿物类别-共伴生矿物问题: 哪些矿物与水氯镁石共伴生，且为同种类矿物？
+{'success': True, 'result': [{'mineral': '石盐'}, {'mineral': '光卤石'}, {'mineral': '溢晶石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询水氯镁石的矿物分类信息\n    step2. 查询与该矿物共伴生的其他矿物\n    step3. 筛选出与水氯镁石属于同种类的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询水磷钠铁石的矿物分类信息
+    step2. 查询该分类下与水磷钠铁石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '水磷钠铁石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整，符合问题要求查询水磷钠铁石的共伴生矿物。
+处理第 17 个矿物-矿物类别-共伴生矿物问题: 水磷钠铁石所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '磷钙铁锰石'}, {'mineral': '磷高铁镁钠石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询水磷钠铁石的矿物分类信息\n    step2. 查询该分类下与水磷钠铁石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询钨锑矿的矿物分类信息
+step2. 查询该分类下与钨锑矿共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '钨锑矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]-(m2)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：部分正确
+
+1. 查询成功执行，返回了结果。
+2. 返回的实体类型正确，是矿物实体。
+3. 返回的结果不完整，只列出了"石英"一种共伴生矿物，可能还有其他共伴生矿物未被列出。建议检查知识图谱中钨锑矿的共伴生矿物关系是否完整。
+处理第 18 个矿物-矿物类别-共伴生矿物问题: 请列出钨锑矿的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '石英'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询钨锑矿的矿物分类信息\nstep2. 查询该分类下与钨锑矿共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询硫碳铝镁石的矿物分类信息
+step2. 查询该分类下与硫碳铝镁石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '硫碳铝镁石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整。
+处理第 19 个矿物-矿物类别-共伴生矿物问题: 请列出硫碳铝镁石的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '方解石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询硫碳铝镁石的矿物分类信息\nstep2. 查询该分类下与硫碳铝镁石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询铁铬矾的矿物分类信息
+    step2. 查询该分类下与铁铬矾共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '铁铬矾'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整。
+处理第 20 个矿物-矿物类别-共伴生矿物问题: 铁铬矾所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '镁叶绿矾'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询铁铬矾的矿物分类信息\n    step2. 查询该分类下与铁铬矾共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询赤铁矾的矿物分类信息
+step2. 查询与该矿物共伴生的矿物列表
+step3. 筛选出与赤铁矾属于同种类的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '赤铁矾'})-[:分类]->(category:矿物类别)
+MATCH (m1)-[:共伴生]-(m2:Mineral)-[:分类]->(category)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：部分正确
+
+解释：
+1. 查询成功执行，返回了多个矿物实体。
+2. 返回的实体类型正确，都是矿物实体。
+3. 结果部分完整，但存在一些问题：
+   - 问题要求查询与赤铁矾共伴生且为同种类矿物，但返回结果中"石膏"不属于矾类矿物（石膏是硫酸盐矿物，但不是矾类）。
+   - 其他矿物（水氯铝铜矾、胆矾、针绿矾、红铁矾）确实都是矾类矿物，可能符合共伴生条件。
+
+建议改进：
+- 应确保所有返回的矿物都是矾类矿物（即名称中含"矾"的矿物）。
+- 可以进一步验证这些矾类矿物是否确实与赤铁矾共伴生。
+
+正确结果示例应仅包含矾类矿物，如：
+["水氯铝铜矾", "胆矾", "针绿矾", "红铁矾"]
+处理第 21 个矿物-矿物类别-共伴生矿物问题: 哪些矿物与赤铁矾共伴生，且为同种类矿物？
+{'success': True, 'result': [{'mineral': '水氯铝铜矾'}, {'mineral': '石膏'}, {'mineral': '胆矾'}, {'mineral': '针绿矾'}, {'mineral': '红铁矾'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询赤铁矾的矿物分类信息\nstep2. 查询与该矿物共伴生的矿物列表\nstep3. 筛选出与赤铁矾属于同种类的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询三方水硼镁石的矿物分类信息
+step2. 查询该分类下与三方水硼镁石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '三方水硼镁石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的都是矿物实体，并且结果完整。
+处理第 22 个矿物-矿物类别-共伴生矿物问题: 请列出三方水硼镁石的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '硼钠镁石'}, {'mineral': '水硼钙石'}, {'mineral': '水硼钠镁石'}, {'mineral': '天然硼酸'}, {'mineral': '章氏硼镁石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询三方水硼镁石的矿物分类信息\nstep2. 查询该分类下与三方水硼镁石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询硅钠锶钡钛石的矿物分类信息
+    step2. 查询该分类下的所有矿物
+    step3. 查询这些矿物中与硅钠锶钡钛石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '硅钠锶钡钛石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询结果成功执行，返回的都是矿物实体，并且与硅钠锶钡钛石共伴生且为同种类矿物。结果完整且符合问题要求。
+处理第 23 个矿物-矿物类别-共伴生矿物问题: 哪些矿物与硅钠锶钡钛石共伴生，且为同种类矿物？
+{'success': True, 'result': [{'mineral': '阳起石'}, {'mineral': '钠长石'}, {'mineral': '方沸石'}, {'mineral': '蓝锥矿'}, {'mineral': '柱星叶石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询硅钠锶钡钛石的矿物分类信息\n    step2. 查询该分类下的所有矿物\n    step3. 查询这些矿物中与硅钠锶钡钛石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询铌星叶石的矿物分类信息
+step2. 查询该分类下与铌星叶石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '铌星叶石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的都是矿物实体，并且结果完整。
+处理第 24 个矿物-矿物类别-共伴生矿物问题: 请列出铌星叶石的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '霓辉石'}, {'mineral': '钠长石'}, {'mineral': '亚铁钠闪石'}, {'mineral': '硅钡铍矿'}, {'mineral': '双晶石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询铌星叶石的矿物分类信息\nstep2. 查询该分类下与铌星叶石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询磷铝铅铀矿的矿物分类信息
+    step2. 查询该分类下与磷铝铅铀矿共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '磷铝铅铀矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确。查询成功执行，返回的实体类型是矿物，且结果完整，提供了磷铝铅铀矿所属类别中的共伴生矿物。
+处理第 25 个矿物-矿物类别-共伴生矿物问题: 磷铝铅铀矿所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '板磷铝铀矿'}, {'mineral': '三铝磷铀矿'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询磷铝铅铀矿的矿物分类信息\n    step2. 查询该分类下与磷铝铅铀矿共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询斯水氧钒矾的矿物分类信息
+    step2. 查询该分类下与斯水氧钒矾共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '斯水氧钒矾'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整。
+处理第 26 个矿物-矿物类别-共伴生矿物问题: 请列出斯水氧钒矾的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '钾明矾'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询斯水氧钒矾的矿物分类信息\n    step2. 查询该分类下与斯水氧钒矾共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询氧铝钾铜矾的矿物分类信息
+step2. 查询该分类下与氧铝钾铜矾共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '氧铝钾铜矾'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整。
+处理第 27 个矿物-矿物类别-共伴生矿物问题: 氧铝钾铜矾所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '无水钾镁矾'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询氧铝钾铜矾的矿物分类信息\nstep2. 查询该分类下与氧铝钾铜矾共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询黑硫铜镍矿的矿物分类信息
+    step2. 查询该分类下与黑硫铜镍矿共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '黑硫铜镍矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整，列出了黑硫铜镍矿的共伴生矿物。
+处理第 28 个矿物-矿物类别-共伴生矿物问题: 黑硫铜镍矿所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '黄铜矿'}, {'mineral': '黄铁矿'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询黑硫铜镍矿的矿物分类信息\n    step2. 查询该分类下与黑硫铜镍矿共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询硫汞铜矿的矿物分类信息
+step2. 查询该分类下与硫汞铜矿共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '硫汞铜矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE EXISTS((m1)-[:共伴生]->(m2)) OR EXISTS((m2)-[:共伴生]->(m1))
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的都是矿物实体，并且结果完整，列出了与硫汞铜矿共伴生的矿物。
+处理第 29 个矿物-矿物类别-共伴生矿物问题: 请列出硫汞铜矿的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '斑铜矿'}, {'mineral': '辉铜矿'}, {'mineral': '黄铜矿'}, {'mineral': '辰砂'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询硫汞铜矿的矿物分类信息\nstep2. 查询该分类下与硫汞铜矿共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询锰钾矿的矿物分类信息
+    step2. 查询与该矿物共伴生的其他矿物
+    step3. 筛选出与锰钾矿属于同种类的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '锰钾矿'})-[:分类]->(category:矿物类别)
+MATCH (m1)-[:共伴生]-(m2:Mineral)-[:分类]->(category)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的都是矿物实体，并且这些矿物与锰钾矿共伴生且为同种类矿物。结果完整且符合问题要求。
+处理第 30 个矿物-矿物类别-共伴生矿物问题: 哪些矿物与锰钾矿共伴生，且为同种类矿物？
+{'success': True, 'result': [{'mineral': '锰钠矿'}, {'mineral': '黑钙锰矿'}, {'mineral': '六方锰矿'}, {'mineral': '拉锰矿'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询锰钾矿的矿物分类信息\n    step2. 查询与该矿物共伴生的其他矿物\n    step3. 筛选出与锰钾矿属于同种类的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询水氯铅石的矿物分类信息
+    step2. 查询该分类下与水氯铅石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '水氯铅石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]-(m2)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整，包含了水氯铅石所属类别中的共伴生矿物。
+处理第 31 个矿物-矿物类别-共伴生矿物问题: 水氯铅石所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '副羟氯铅矿'}, {'mineral': '羟氯铅矿'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询水氯铅石的矿物分类信息\n    step2. 查询该分类下与水氯铅石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询钙镁电气石的矿物分类信息
+step2. 查询该分类下与钙镁电气石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '钙镁电气石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)) AND m1.name <> m2.name
+RETURN DISTINCT m2.name as mineral
+执行错误：[Statement.SyntaxError] Invalid input ')': expected whitespace, a relationship pattern, '.', node labels, '[', "=~", IN, STARTS, ENDS, CONTAINS, IS, '^', '*', '/', '%', '+', '-', '=', '~', "<>", "!=", '<', '>', "<=", ">=", AND, XOR, OR, FROM GRAPH, CONSTRUCT, LOAD CSV, START, MATCH, UNWIND, MERGE, CREATE UNIQUE, CREATE, SET, DELETE, REMOVE, FOREACH, WITH, CALL, RETURN, UNION, ';' or end of input (line 2, column 45 (offset: 122))
+"WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)) AND m1.name <> m2.name"
+                                             ^
+
+第 2 轮迭代：
+推理路径：推理路径：
+step1. 查询钙镁电气石的矿物分类信息
+step2. 查询该分类下与钙镁电气石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '钙镁电气石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]-(m2) AND m1.name <> m2.name
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，结果完整且符合问题要求，列出了与钙镁电气石共伴生的矿物。
+处理第 32 个矿物-矿物类别-共伴生矿物问题: 请列出钙镁电气石的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '钙镁非石'}, {'mineral': '透闪石'}], 'iterations': 2, 'final_reasoning_path': '推理路径：\nstep1. 查询钙镁电气石的矿物分类信息\nstep2. 查询该分类下与钙镁电气石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询硫锰铅锑矿的矿物分类信息
+    step2. 查询该分类下与硫锰铅锑矿共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '硫锰铅锑矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型都是矿物实体，且结果完整，列出了硫锰铅锑矿的共伴生矿物。
+处理第 33 个矿物-矿物类别-共伴生矿物问题: 请列出硫锰铅锑矿的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '硫锰矿'}, {'mineral': '银黝铜矿'}, {'mineral': '方铅矿'}, {'mineral': '硫锑铁矿'}, {'mineral': '黄铁矿'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询硫锰铅锑矿的矿物分类信息\n    step2. 查询该分类下与硫锰铅锑矿共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询水硅钛铈矿的矿物分类信息
+    step2. 查询该分类下与水硅钛铈矿共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '水硅钛铈矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物实体，并且结果完整，列出了与水硅钛铈矿共伴生的矿物。
+处理第 34 个矿物-矿物类别-共伴生矿物问题: 请列出水硅钛铈矿的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '钠沸石'}, {'mineral': '多硅锂云母'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询水硅钛铈矿的矿物分类信息\n    step2. 查询该分类下与水硅钛铈矿共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询长城矿的矿物分类信息
+step2. 查询该分类下与长城矿共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '长城矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整，列出了与长城矿共伴生的矿物。
+处理第 35 个矿物-矿物类别-共伴生矿物问题: 请列出长城矿的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '硫砷铱矿'}, {'mineral': '硫钌矿'}, {'mineral': '硫砷铂矿'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询长城矿的矿物分类信息\nstep2. 查询该分类下与长城矿共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询银砷黝铜矿的矿物分类信息
+step2. 查询该分类下与银砷黝铜矿共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '银砷黝铜矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]-(m2)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的都是矿物实体，且结果完整。
+处理第 36 个矿物-矿物类别-共伴生矿物问题: 请列出银砷黝铜矿的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '银黝铜矿'}, {'mineral': '方铅矿'}, {'mineral': '黄铁矿'}, {'mineral': '辉锑矿'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询银砷黝铜矿的矿物分类信息\nstep2. 查询该分类下与银砷黝铜矿共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询砷硒黝铜矿的矿物分类信息
+    step2. 查询该分类下与砷硒黝铜矿共伴生的矿物
+    step3. 筛选出与砷硒黝铜矿属于同种类的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '砷硒黝铜矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (EXISTS((m1)-[:共伴生]->(m2)) OR EXISTS((m2)-[:共伴生]->(m1)))
+AND (m1)-[:晶类]->()<-[:晶类]-(m2)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估3：错误，问题要求查询与砷硒黝铜矿共伴生且为同种类矿物，但查询结果为空
+反思结果：反思3：
+    1）错误原因：实体名称错误，用户问题中提到的"砷硒黝铜矿"在系统中查询结果为空，可能是名称不准确或不在知识库中。根据提供的纠正实体"2a-褐硫砷铅矿"来看，用户可能混淆了矿物名称。
+    2）改进建议：
+        - 首先验证"砷硒黝铜矿"是否为标准矿物学名称，或是否存在拼写错误
+        - 若确认名称有误，建议使用化学成分类似的矿物进行替代查询，如"2a-褐硫砷铅矿"
+        - 可扩展查询范围，先查找含砷硫的黝铜矿族矿物，再筛选共伴生关系
+        - 对于专业矿物名称，建议提供名称校验或自动纠错功能
+
+补充说明：
+在矿物学查询中，准确名称至关重要。黝铜矿族矿物命名复杂，常含有"砷"、"锑"等变种，且命名方式多样（如化学前缀+基本名）。系统可考虑：
+1. 建立矿物名称变体词典
+2. 实现基于化学成分的模糊匹配
+3. 对查询结果为空的情况提供最接近的备选方案
+
+第 2 轮迭代：
+推理路径：推理路径：
+step1. 验证"砷硒黝铜矿"是否为标准矿物学名称（根据长期记忆中的名称纠正建议）
+step2. 若名称无效，查询化学成分相似的黝铜矿族矿物（如2a-褐硫砷铅矿）
+step3. 查询该矿物的共伴生矿物列表
+step4. 筛选共伴生矿物中属于同种类（黝铜矿族）的矿物
+Cypher查询语句：
+// 步骤1: 验证"砷硒黝铜矿"是否为标准矿物学名称
+OPTIONAL MATCH (m:Mineral {name: '砷硒黝铜矿'})
+WITH m, CASE WHEN m IS NULL THEN true ELSE false END AS isInvalidName
+// 步骤2: 若名称无效，查询化学成分相似的黝铜矿族矿物
+CALL apoc.do.when(
+    isInvalidName,
+    'MATCH (similarMineral:Mineral) 
+     WHERE similarMineral.name CONTAINS "黝铜矿" OR similarMineral.name = "2a-褐硫砷铅矿"
+     RETURN similarMineral LIMIT 1',
+    'RETURN m AS similarMineral',
+    {m: m}
+) YIELD value
+WITH value.similarMineral AS targetMineral
+// 步骤3: 查询该矿物的共伴生矿物列表
+MATCH (targetMineral)-[:共伴生]-(associatedMineral:Mineral)
+// 步骤4: 筛选共伴生矿物中属于同种类（黝铜矿族）的矿物
+WHERE associatedMineral.name CONTAINS "黝铜矿"
+RETURN associatedMineral.name AS sameFamilyAssociatedMinerals
+执行错误：[Procedure.ProcedureNotFound] There is no procedure with the name `apoc.do.when` registered for this database instance. Please ensure you've spelled the procedure name correctly and that the procedure is properly deployed.
+
+第 3 轮迭代：
+推理路径：推理路径：
+step1. 验证"砷硒黝铜矿"是否为标准矿物学名称（根据长期记忆中的名称纠正建议）
+step2. 若名称无效，则查询化学成分相似的矿物（如含砷硫的黝铜矿族矿物）
+step3. 确定替代查询的矿物实体（如"2a-褐硫砷铅矿"）
+step4. 查询该矿物的共伴生矿物
+step5. 筛选共伴生矿物中属于同种类的矿物（即黝铜矿族矿物）
+Cypher查询语句：
+// 首先验证"砷硒黝铜矿"是否为标准名称
+OPTIONAL MATCH (m:Mineral {name: '砷硒黝铜矿'})
+WITH m, CASE WHEN m IS NULL THEN true ELSE false END AS isInvalid
+// 如果名称无效，则查找化学成分相似的矿物
+CALL apoc.do.when(
+    isInvalid,
+    'MATCH (alt:Mineral)
+     WHERE alt.name CONTAINS "砷" AND alt.name CONTAINS "硫" AND alt.name CONTAINS "黝铜矿"
+     RETURN alt LIMIT 1',
+    'RETURN null AS alt',
+    {}
+) YIELD value
+WITH COALESCE(m, value.alt) AS targetMineral
+// 使用确定的矿物实体查询共伴生矿物
+MATCH (targetMineral)-[:共伴生]-(associated:Mineral)
+// 筛选同种类的黝铜矿族矿物
+WHERE EXISTS((associated)-[:分类]->(:矿物类别 {name: '黝铜矿族'}))
+RETURN associated.name AS associatedMineral
+执行错误：[Procedure.ProcedureNotFound] There is no procedure with the name `apoc.do.when` registered for this database instance. Please ensure you've spelled the procedure name correctly and that the procedure is properly deployed.
+处理第 37 个矿物-矿物类别-共伴生矿物问题: 哪些矿物与砷硒黝铜矿共伴生，且为同种类矿物？
+{'success': False, 'result': None, 'iterations': 3, 'final_reasoning_path': None}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询铁角闪石的矿物分类信息
+step2. 查询该分类下与铁角闪石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '铁角闪石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]-(m2) AND m1.name <> m2.name
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型都是矿物实体，且结果完整。
+处理第 38 个矿物-矿物类别-共伴生矿物问题: 铁角闪石所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '钠长石'}, {'mineral': '透辉石'}, {'mineral': '钙铁辉石'}, {'mineral': '硅铌锆钙钠石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询铁角闪石的矿物分类信息\nstep2. 查询该分类下与铁角闪石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询氟水铝镁钙矾的矿物分类信息
+step2. 查询该分类下与氟水铝镁钙矾共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '氟水铝镁钙矾'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整，包含了与氟水铝镁钙矾共伴生且为同种类矿物的石膏和斜方铝矾。
+处理第 39 个矿物-矿物类别-共伴生矿物问题: 哪些矿物与氟水铝镁钙矾共伴生，且为同种类矿物？
+{'success': True, 'result': [{'mineral': '石膏'}, {'mineral': '斜方铝矾'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询氟水铝镁钙矾的矿物分类信息\nstep2. 查询该分类下与氟水铝镁钙矾共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询水磷铁钙锰石的矿物分类信息
+step2. 查询该分类下与水磷铁钙锰石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '水磷铁钙锰石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE EXISTS((m1)-[:共伴生]->(m2)) OR EXISTS((m2)-[:共伴生]->(m1))
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：部分正确
+
+1. 查询成功执行，返回了结果。
+2. 返回的实体类型正确，是矿物实体。
+3. 返回的结果不完整，只包含一个共伴生矿物，可能还有其他同种类矿物未被列出。建议进一步查询确认是否还有其他符合条件的矿物。
+处理第 40 个矿物-矿物类别-共伴生矿物问题: 哪些矿物与水磷铁钙锰石共伴生，且为同种类矿物？
+{'success': True, 'result': [{'mineral': '氟磷铁石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询水磷铁钙锰石的矿物分类信息\nstep2. 查询该分类下与水磷铁钙锰石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询奥丁诺石的矿物分类信息
+step2. 查询该分类下与奥丁诺石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '奥丁诺石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，结果完整且符合问题要求。
+处理第 41 个矿物-矿物类别-共伴生矿物问题: 请列出奥丁诺石的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '高岭石'}, {'mineral': '蒙脱石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询奥丁诺石的矿物分类信息\nstep2. 查询该分类下与奥丁诺石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询黄锑华的矿物分类信息
+step2. 查询该分类下与黄锑华共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '黄锑华'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：部分正确，查询结果返回了一个共伴生矿物"锑华"，但可能不完整。需要确认黄锑华所属类别中是否还有其他共伴生矿物未被列出。
+处理第 42 个矿物-矿物类别-共伴生矿物问题: 黄锑华所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '锑华'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询黄锑华的矿物分类信息\nstep2. 查询该分类下与黄锑华共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询氯硫汞矿的矿物分类信息
+step2. 查询该分类下与氯硫汞矿共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '氯硫汞矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询结果成功执行并返回了一个矿物实体"格雷奇什切夫石"，符合问题要求查询与氯硫汞矿共伴生的矿物。结果完整且实体类型正确。
+处理第 43 个矿物-矿物类别-共伴生矿物问题: 请列出氯硫汞矿的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '格雷奇什切夫石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询氯硫汞矿的矿物分类信息\nstep2. 查询该分类下与氯硫汞矿共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询硫金银矿的矿物分类信息
+step2. 查询与该矿物共伴生的矿物列表
+step3. 筛选出与硫金银矿属于同种类矿物的共伴生矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '硫金银矿'})-[:分类]->(category:矿物类别)
+MATCH (m1)-[:共伴生]-(m2:Mineral)-[:分类]->(category)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物，且结果完整。硒银矿与硫金银矿属于同种类矿物（硫化物矿物），符合问题要求。
+处理第 44 个矿物-矿物类别-共伴生矿物问题: 哪些矿物与硫金银矿共伴生，且为同种类矿物？
+{'success': True, 'result': [{'mineral': '硒银矿'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询硫金银矿的矿物分类信息\nstep2. 查询与该矿物共伴生的矿物列表\nstep3. 筛选出与硫金银矿属于同种类矿物的共伴生矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询扎哈罗夫石的矿物分类信息
+step2. 查询该分类下与扎哈罗夫石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '扎哈罗夫石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的都是矿物实体，并且结果完整。
+处理第 45 个矿物-矿物类别-共伴生矿物问题: 请列出扎哈罗夫石的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '方沸石'}, {'mineral': '钠锆石'}, {'mineral': '异性石'}, {'mineral': '基性异性石'}, {'mineral': '微斜长石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询扎哈罗夫石的矿物分类信息\nstep2. 查询该分类下与扎哈罗夫石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询碲银铜矿的矿物分类信息
+step2. 查询该分类下与碲银铜矿共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '碲银铜矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的都是矿物实体，并且结果完整，列出了与碲银铜矿共伴生的矿物。
+处理第 46 个矿物-矿物类别-共伴生矿物问题: 请列出碲银铜矿的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '碲铅矿'}, {'mineral': '针碲金银矿'}, {'mineral': '碲金银矿'}, {'mineral': '碲银矿'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询碲银铜矿的矿物分类信息\nstep2. 查询该分类下与碲银铜矿共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询水硼铵石的矿物分类信息
+step2. 查询该分类下与水硼铵石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '水硼铵石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型是矿物实体，且结果完整，列出了与水硼铵石共伴生的矿物。
+处理第 47 个矿物-矿物类别-共伴生矿物问题: 请列出水硼铵石的分类下，与其共伴生的矿物？
+{'success': True, 'result': [{'mineral': '硼铵石'}, {'mineral': '天然硼酸'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询水硼铵石的矿物分类信息\nstep2. 查询该分类下与水硼铵石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+    step1. 查询锑钙镁非石的矿物分类信息
+    step2. 查询该分类下与锑钙镁非石共伴生的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '锑钙镁非石'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (m1)-[:共伴生]->(m2) OR (m2)-[:共伴生]->(m1)
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：部分正确。查询结果返回了一个共伴生矿物"钠透闪石"，但结果可能不完整，因为通常一个矿物类别中会存在多个共伴生矿物。建议检查是否还有其他符合条件的共伴生矿物未被返回。
+处理第 48 个矿物-矿物类别-共伴生矿物问题: 锑钙镁非石所属类别中，存在哪些共伴生矿物？
+{'success': True, 'result': [{'mineral': '钠透闪石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\n    step1. 查询锑钙镁非石的矿物分类信息\n    step2. 查询该分类下与锑钙镁非石共伴生的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询水磷铀锰矿的矿物分类信息
+step2. 查询该分类下与水磷铀锰矿共伴生的矿物
+step3. 筛选出与水磷铀锰矿同种类的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '水磷铀锰矿'})-[:分类]->(category:矿物类别)<-[:分类]-(m2:Mineral)
+WHERE (EXISTS((m1)-[:共伴生]->(m2)) OR EXISTS((m2)-[:共伴生]->(m1)))
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体类型都是矿物，且结果完整，符合问题要求查询与水磷铀锰矿共伴生且为同种类矿物的条件。
+处理第 49 个矿物-矿物类别-共伴生矿物问题: 哪些矿物与水磷铀锰矿共伴生，且为同种类矿物？
+{'success': True, 'result': [{'mineral': '氟磷铝石'}, {'mineral': '水氟磷铝钙石'}, {'mineral': '绿铁矿'}, {'mineral': '氟磷铁石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询水磷铀锰矿的矿物分类信息\nstep2. 查询该分类下与水磷铀锰矿共伴生的矿物\nstep3. 筛选出与水磷铀锰矿同种类的矿物'}
+
+第 1 轮迭代：
+推理路径：推理路径：
+step1. 查询硫硝铝镍石的矿物分类信息
+step2. 查询与该矿物共伴生的其他矿物
+step3. 筛选共伴生矿物中与硫硝铝镍石属于同种类的矿物
+Cypher查询语句：
+MATCH (m1:Mineral {name: '硫硝铝镍石'})-[:分类]->(category:矿物类别)
+MATCH (m1)-[:共伴生]-(m2:Mineral)-[:分类]->(category)
+WHERE m1.name <> m2.name
+RETURN DISTINCT m2.name as mineral
+评估结果：评估：正确，查询成功执行，返回的实体是矿物类型，且与硫硝铝镍石共伴生且为同种类矿物。结果虽然只有一个，但符合问题要求。
+处理第 50 个矿物-矿物类别-共伴生矿物问题: 哪些矿物与硫硝铝镍石共伴生，且为同种类矿物？
+{'success': True, 'result': [{'mineral': '水硫硝镍铝石'}], 'iterations': 1, 'final_reasoning_path': '推理路径：\nstep1. 查询硫硝铝镍石的矿物分类信息\nstep2. 查询与该矿物共伴生的其他矿物\nstep3. 筛选共伴生矿物中与硫硝铝镍石属于同种类的矿物'}
+完成处理 50 个矿物-矿物类别-共伴生矿物问题

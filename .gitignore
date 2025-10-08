@@ -1,0 +1,132 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs - 大量日志文件
+*.log
+log/
+knowledge_graph/log/
+rag/QA_main/log/
+
+# Large Data Files - 大数据文件
+# 数据集文件
+rag/Data/
+knowledge_graph/dataset/
+rag/QA_main/*.csv
+rag/QA_main/tmp/
+rag/XgBoost/*.csv
+rag/XgBoost/bi/
+
+# 模型文件
+*.model
+rag/XgBoost/model/
+*.pkl
+*.pickle
+
+# 结果文件
+knowledge_graph/result/
+rag/QA_main/final.csv
+rag/QA_main/mineral_test_file.csv
+
+# 向量化文件
+rag/qvec.json
+rag/es_test_body.json
+
+# 大JSON文件（保留小配置文件）
+rag/Data/baidu百科/*.json
+rag/Data/baidu问答/*.json
+rag/Data/wiki百科/*.json
+rag/Data/岩矿平台矿物数据/*.json
+knowledge_graph/dataset/*.json
+
+# 文档和图片
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+参考文献/
+
+# 临时文件
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# 环境变量文件
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
+# 压缩文件
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# 配置文件（包含敏感信息）
+config.ini
+secrets.json
+api_keys.json
+
+# 测试覆盖率
+.coverage
+.pytest_cache/
+htmlcov/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# 版本号文件（可能是自动生成的）
+1.0.0
