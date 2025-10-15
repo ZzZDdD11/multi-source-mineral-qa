@@ -1,0 +1,4 @@
+id,question,golden_path,source
+1,菱镁矿滑石的保存单位是哪个,RAG,final.csv
+2,钙锂电气石的同晶类矿物有哪些？,KG,mineral_qa_dataset.json
+

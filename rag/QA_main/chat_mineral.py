@@ -13,10 +13,15 @@ from pprint import pprint
 import jieba
 import re
 from elasticsearch import Elasticsearch
+import logging
+import time
 try:
-    from .vector_store import get_retriever
+    from vector_store import get_retriever, LAST_RETRIEVAL_TIMING
 except Exception:
-    from vector_store import get_retriever
+    from .vector_store import get_retriever, LAST_RETRIEVAL_TIMING
+LOGGER = logging.getLogger("rag.chat")
+if not LOGGER.handlers:
+    logging.basicConfig(level=logging.INFO)
 
 
 import requests
@@ -244,11 +249,33 @@ def get_answer(query: str, top_k: int = 3):
     Retrieve-only step. Retrieval type is controlled by env RETRIEVER_TYPE in {"bm25","dense","hybrid"}.
     """
     kind = (os.getenv("RETRIEVER_TYPE") or "bm25").lower()
+    t0 = time.perf_counter()
     try:
         retriever = get_retriever(kind)
         docs = retriever.search(query, top_k=top_k)
-    except Exception:
+    except Exception as e:
         docs = []
+        try:
+            LOGGER.warning(f"retrieval_failed kind={kind} query={query[:50]} err={e}")
+        except Exception:
+            pass
+    total_ms = int((time.perf_counter() - t0) * 1000)
+    # 尽力而为的结构化日志
+    try:
+        log_obj = {
+            "event": "retrieval_result",
+            "kind": kind,
+            "query": query,
+            "top_k": top_k,
+            "result_count": len(docs or []),
+            "timing": {"total_ms": total_ms},
+        }
+        # 合并底层检索器暴露的详细 timing（如有）
+        if isinstance(LAST_RETRIEVAL_TIMING, dict) and LAST_RETRIEVAL_TIMING.get("retriever_type"):
+            log_obj["timing"].update(LAST_RETRIEVAL_TIMING)
+        LOGGER.info(json.dumps(log_obj, ensure_ascii=False))
+    except Exception:
+        pass
     return "", (docs or [])
 
 # 检索和生成结合，OpenAI接口 
@@ -259,8 +286,8 @@ def openai_api(query_messages, model_config):
     model = "deepseek-chat"
 
     messages = [
-        {"role": "system", "content": "你是智矿助手（chatMineral），是基于通用大模型微调而成，专门用于矿物领域的大模型。"},
-        {"role": "user", "content": "从现在开始，你的名字叫智矿助手（chatMineral）..."},
+        {"role": "system", "content": "你是地质、矿物领域专家助手。"},
+        {"role": "user", "content": "从现在开始，你将专门服务于矿物专业知识的问答领域..."},
         {"role": "assistant", "content": "好的...请问有什么我可以帮助您的吗?"}
     ]
     messages.extend(query_messages)
@@ -353,12 +380,54 @@ def get_answer_api(query: str, top_k: int = 3, similarity_threshold: float = 0.7
             except Exception:
                 continue
 
+    # 追加：对检索文档进行去重（按 title+source+content 前缀）
+    try:
+        uniq = []
+        seen = set()
+        for d in retrieved_documents:
+            key = (
+                d.get("title", ""),
+                d.get("source", ""),
+                (d.get("content", "")[:128])
+            )
+            if key in seen:
+                continue
+            seen.add(key)
+            uniq.append(d)
+        retrieved_documents = uniq
+    except Exception:
+        pass
+
+    # 回传简要 timing 信息（便于 API 侧透传给前端 / 评测）
+    timing = {}
+    try:
+        if isinstance(LAST_RETRIEVAL_TIMING, dict) and LAST_RETRIEVAL_TIMING.get("retriever_type"):
+            timing = {
+                "overall_ms": LAST_RETRIEVAL_TIMING.get("total_ms"),
+                "encode_ms": LAST_RETRIEVAL_TIMING.get("encode_ms"),
+                "merge_ms": LAST_RETRIEVAL_TIMING.get("merge_ms"),
+            }
+            # 若为 hybrid，补充 bm/de 细分时延
+            try:
+                if LAST_RETRIEVAL_TIMING.get("retriever_type") == "hybrid":
+                    bm = LAST_RETRIEVAL_TIMING.get("bm25") or {}
+                    de = LAST_RETRIEVAL_TIMING.get("dense") or {}
+                    timing.update({
+                        "bm_ms": bm.get("ms"),
+                        "de_ms": de.get("ms"),
+                    })
+            except Exception:
+                pass
+    except Exception:
+        timing = {}
+
     gen_info = {"model": "deepseek-chat", "tokens_used": 0, "generation_time": 0.0}
     return {
         "answer": answer or "未得到有效回答。",
         "retrieved_documents": retrieved_documents,
         "generation_info": gen_info,
-        "confidence": 0.85 if answer else 0.0
+        "confidence": 0.85 if answer else 0.0,
+        "timing": timing
     }
     url = 'http://localhost:8000'
     ans = []

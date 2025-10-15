@@ -483,3 +483,53 @@ footer {
 .doc-score { color: var(--muted); font-weight: 400; margin-left: 6px; }
 .doc-meta { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
 .doc-content { font-size: 13px; color: var(--text); }
+
+/* Debug Info Section */
+.debug-details {
+    margin-top: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    padding: 5px;
+    background-color: #f9f9f9;
+}
+
+.debug-details summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #555;
+    padding: 5px;
+    outline: none;
+}
+
+.debug-info-container {
+    padding: 0 10px 10px 10px;
+}
+
+.debug-info-section {
+    margin-top: 10px;
+}
+
+.debug-info-section h4 {
+    margin: 0 0 5px 0;
+    font-size: 0.9em;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 3px;
+}
+
+.debug-info-section pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 10px;
+    border-radius: 4px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.85em;
+}
+
+.debug-info-section pre code {
+    font-family: 'Courier New', Courier, monospace;
+    color: #222;
+}

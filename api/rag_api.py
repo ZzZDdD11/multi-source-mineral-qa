@@ -194,6 +194,12 @@ class RAGAPI:
             t0 = time.time()
             raw = self._safe_call_answer(query, top_k, similarity_threshold)
             result = self._normalize_result(raw, time.time() - t0)
+            # 透传底层的 timing 字段（若存在）
+            try:
+                if isinstance(raw, dict) and isinstance(raw.get("timing"), dict):
+                    result.setdefault("timing", {}).update(raw.get("timing"))
+            except Exception:
+                pass
             result.setdefault("mode", self.rag_system.get("mode"))
             return result
         except Exception as e:
@@ -215,7 +221,7 @@ def init_rag():
         es_port = data.get('es_port', 9200)
         retriever_type = data.get('retriever_type', 'bm25')
         embedding_model = data.get('embedding_model', 'bge-m3')
-        dense_index = data.get('dense_index', 'mineral_vec')
+        dense_index = data.get('dense_index', 'wiki,baidu,nimrf')
 
         success = rag_api.initialize(openai_api_key, es_host, es_port,
                                      retriever_type=retriever_type,
@@ -244,7 +250,7 @@ def rag_qa():
         # 可选：每次请求覆盖检索配置
         retriever_type = (data.get('retriever_type') or os.getenv("RETRIEVER_TYPE") or "bm25").lower()
         embedding_model = data.get('embedding_model') or os.getenv("EMBEDDING_MODEL") or "bge-m3"
-        dense_index = data.get('dense_index') or os.getenv("DENSE_INDEX") or "mineral_vec"
+        dense_index = data.get('dense_index') or os.getenv("DENSE_INDEX") or "wiki,baidu,nimrf"
 
         if not query:
             return jsonify({"code": 400, "message": "查询问题不能为空", "data": None})
